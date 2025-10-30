@@ -27,6 +27,10 @@ export class AppComponent implements OnInit {
     this.authService.logout();
     this.router.navigateByUrl('/login');
    // this.roleName="";
+  //  localStorage.clear();
+  //  this.IsLoggin=false;
+  //  this.roleName=null;
+
   }
 }
  
