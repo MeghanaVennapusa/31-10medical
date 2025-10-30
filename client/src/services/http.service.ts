@@ -57,8 +57,8 @@ export class HttpService {
   }
  
   // Schedule maintenance
-  scheduleMaintenance(data: any): Observable<any> {
-    return this.http.post<any>(`${this.serverName}/api/technician/maintenance`, data);
+  scheduleMaintenance(equipmentId : number , data: any): Observable<any> {
+    return this.http.post<any>(`${this.serverName}/api/hospital/maintenance/schedule?equipmentId=${equipmentId}`, data);
   }
  
 

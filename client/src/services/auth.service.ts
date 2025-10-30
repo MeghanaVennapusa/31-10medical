@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
  
 @Injectable({
   providedIn: 'root'
@@ -7,6 +8,12 @@ export class AuthService {
  
   private token: string | null = null;
   private isLoggedIn: boolean = false;
+  //for navbar
+  private loggedIn = new BehaviorSubject<boolean>(!!localStorage.getItem('authToken'));
+  private userRole = new BehaviorSubject<string | null>(localStorage.getItem('role'));
+ 
+  loggedIn$ = this.loggedIn.asObservable();
+  userRole$ = this.userRole.asObservable();
  
   constructor() {}
  
